@@ -4,3 +4,11 @@ This we'll accomplish with following:
 * use API Facade pattern to hide any actual backend service implementations
 * use well defined APIs for basic functionality needed by end point apps, e.g., for resource sync, identity, events notification/subscription etc.
 * keep APIs and service implementations generic and app agnostic, to maximize reuse and minimize proliferation/redundant waste
+
+**Q:** There still is a question of how (if needed) an app specific backend service can be implemented?  
+**_A:_** It might make sense to have apps of both kind, _"end point apps"_ and _"back end apps"_, and let them both interact with services (a.k.a. APIs) as needed by the app developers.
+
+Hence, if there is a need for app specific backend, then developers can register a **_"back end app"_** in addition to any **_"end point app"_** they may have registered for the application need. This way, any app specific context/intelligence can be pushed to a centralized back end app, and that app would be just another consumer of the APIs.
+
+**Q:** How will back end apps be authorized for user's approval?  
+**_A:_** TBD
