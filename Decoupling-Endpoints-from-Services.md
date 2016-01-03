@@ -11,4 +11,6 @@ This we'll accomplish with following:
 Hence, if there is a need for app specific backend, then developers can register a **_"back end app"_** in addition to any **_"end point app"_** they may have registered for the application need. This way, any app specific context/intelligence can be pushed to a centralized back end app, and that app would be just another consumer of the APIs.
 
 **Q:** How will back end apps be authorized for user's approval?  
-**_A:_** TBD
+**_A:_** User approval and authorization does not apply to back end apps. These apps will only communicate with the end point apps, to provide certain app specific back end functionality. Actual end point apps will be authorized and approved by the user.
+
+As a side note, back end apps should be able to validate authorization tokens from end point apps, to get user identity and the end point client id, for implementing any user level access control etc.
