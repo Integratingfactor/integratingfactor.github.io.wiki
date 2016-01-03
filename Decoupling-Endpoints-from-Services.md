@@ -13,4 +13,4 @@ Hence, if there is a need for app specific backend, then developers can register
 **Q:** How will back end apps be authorized for user's approval?  
 **_A:_** User approval and authorization does not apply to back end apps. These apps will only communicate with the end point apps, to provide certain app specific back end functionality. Actual end point apps will be authorized and approved by the user.
 
-As a side note, back end apps should be able to validate authorization tokens from end point apps, to get user identity and the end point client id, for implementing any user level access control etc.
+As a side note, back end apps should be able to validate authorization tokens from end point apps, to get user identity and the end point client id, for implementing any user level access control etc. **_Furthermore, same authorization tokens should be forwarded by the back end apps when making platform API calls, e.g., for resource  update sync requests, because platform will need the authorization token to validate user, client ID and installation ID._**
