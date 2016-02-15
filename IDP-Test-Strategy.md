@@ -1,10 +1,9 @@
 There are following categories to test:
-
 * Interactive: involves user interaction
   * oAuth user token authorization
   * oAuth user token grant implicit
   * oAuth user authentication
-* User API: involves `ENDPOINT`/`BACKEND` app interaction with IDP (_dependent on parameters from user interaction_)
+* User API: involves `ENDPOINT`/`BACKEND` app interaction with IDP (needs  `auth_code`/`access_token` from user interaction_)
   * oAuth user token grant auth_code
   * oAuth user token grant refresh
   * oAuth user token validation
