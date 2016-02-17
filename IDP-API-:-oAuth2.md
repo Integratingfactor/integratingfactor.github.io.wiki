@@ -13,7 +13,7 @@ request a token authorization approval from authenticated user
 
 **REQUEST:**
 ```
-GET /oauth/authorize?client_id=test.oauth2.code.client&response_type=code&redirect_uri=http://localhost HTTP/1.1
+GET /oauth/authorize?client_id=test.endpoint.client&response_type=code&redirect_uri=http://localhost HTTP/1.1
 Host: if-idp.appspot.com
 Authorization: Basic dXNlcjpwYXNzd29yZA==
 Cache-Control: no-cache
@@ -42,18 +42,16 @@ redirection after successful token authorization approval for response type `cod
 ```
 http://localhost/?code=66d92abe-6e6d-4678-9055-b249f566c4f7
 ```
-#### `GET {redirectUrl}#access_token={accessToken}&token_type=bearer&expires_in={validitySecs}&scope={scopes}&org_id={orgId}&org_roles={roles}`
+#### `GET {redirectUrl}#access_token={accessToken}&token_type=bearer&expires_in={validitySecs}&scope={scopes}`
 redirection after successful token authorization approval for response type `token`
 * `redirectUrl` : the redirect url provided by app in the original token authorization request
 * `accessToken` : implicit grant of access token based on user approval
 * `validitySecs` : validity of the token in seconds
 * `scopes` : list of entitlements that the endpoint app is approved for
-* `orgId` : organization UUID that the endpoint app is associated with
-* `roles` : roles that are assigned to the user for the org this app is registered with
 
 **EXAMPLE**:
 ```
-http://localhost/#access_token=7405217b-7483-4355-9520-c957a19ceb89&token_type=bearer&expires_in=3599&scope=endpoint&org=users-alpha.integratingfactor.com&roles=[USER]
+http://localhost/#access_token=7405217b-7483-4355-9520-c957a19ceb89&token_type=bearer&expires_in=3599&scope=endpoint
 ```
 ## oAuth2 Token Grant
 
@@ -84,11 +82,7 @@ grant_type=authorization_code&code=bcc3d83b-d38a-4bd0-a816-4438e29fdd00&redirect
     "token_type": "bearer",
     "refresh_token": "f0119aa9-9417-41fe-9935-7b90fee2cd96",
     "expires_in": 3599,
-    "scope": "endpoint",
-    "org_id": "users-alpha.integratingfactor.com",
-    "org_roles": [
-        "USER"
-    ]
+    "scope": "endpoint"
 }
 ```
 
@@ -119,11 +113,7 @@ grant_type=refresh_token&refresh_token=f0119aa9-9417-41fe-9935-7b90fee2cd96
     "token_type": "bearer",
     "refresh_token": "f0119aa9-9417-41fe-9935-7b90fee2cd96",
     "expires_in": 3599,
-    "scope": "endpoint",
-    "org_id": "users-alpha.integratingfactor.com",
-    "org_roles": [
-        "USER"
-    ]
+    "scope": "endpoint"
 }
 ```
 ## oAuth2 Token Validation
@@ -147,21 +137,22 @@ token=14f174df-2463-418e-bfa3-d152fff2c9c0
 **RESPONSE**:
 ```
 {
-    "first_name": "Amit",
-    "exp": 1455423846,
+    "org_id": "devnet-alpha.integratingfactor.com",
+    "exp": 1455701781,
     "user_name": "385bc9b7-75aa-4e73-ab2c-ad06f9a76acf",
+    "org_roles": [
+        "USER"
+    ],
     "scope": [
-        "validation",
-        "endpoint"
+        "registrar",
+        "validation"
     ],
     "authorities": [
         "ROLE_USER"
     ],
-    "org_roles": [
-        "USER"
-    ],
-    "last_name": "Bhadoria",
-    "client_id": "test.oauth2.implicit.client",
-    "org_id": "users-alpha.integratingfactor.com"
+    "family_name": "Bhadoria",
+    "preferred_username": "amit",
+    "client_id": "developer.integratingfactor.com",
+    "given_name": "Amit"
 }
 ```
