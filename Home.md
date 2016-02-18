@@ -4,6 +4,6 @@ Security is not just about hiding stuff. No matter how much one tries to hide, i
 Our focus should be to enable security with protection using proper authorization checks. Lets attack the problem, instead of trying to hide from it.
 
 IDP service from Integratingfactor.com is enabling this security model as following:
-* provide tools that allow developers implement security with proper authentication and RBAC checks in their application
-* provide framework that allows adoption of solid security habits by end users, even for day to day mundane operation, because that's where the breach starts
-* provide services that people can count on for 1st class enterprise grade security and threat detection, regardless of whether they are writing blogs, or hospitals IT solutions
+* provide tools that allow developers implement security with proper authentication and RBAC checks in their application (_regardless of whether they are writing blogs, or hospital IT solutions_)
+* provide framework that promotes adoption of solid security habits by end users, even for day to day mundane operation (_because that's where the breach starts_)
+* provide services that reduce liability and increase profitability for businesses (_making security an ongoing journey, not just a one time implementation_)
