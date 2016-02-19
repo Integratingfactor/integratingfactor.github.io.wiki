@@ -1,4 +1,4 @@
-**API Title** : oAuth2 APIs for token requests/validation with IDP Service  
+**API Title** : OAuth2 APIs for token requests/validation with IDP Service  
 **API Version**: `v1`  
 **RBAC Policy**: Token authorization API requests will require user authentication, and the authenticated user will need to authorize each scope that is being requested by the app. Token grant and validation requests will need HTTP Basic authentication using app's registered client ID and secret (if any, blank otherwise). Additionally, for token grant requests, client ID and redirect url need to match the values in original authorization request for grant code.
 
