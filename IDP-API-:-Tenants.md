@@ -155,7 +155,7 @@ Cache-Control: no-cache
 ```
 RESPONSE:
 ```
-200 OK
+204 No Content
 ```
 ## Tenant User Provisioning APIs
 #### `PUT /tenants/{tenantId}/approvals`
@@ -241,7 +241,7 @@ Cache-Control: no-cache
 ```
 RESPONSE:
 ```
-200 OK
+204 No Content
 ```
 ## Tenant App Registration APIs
 #### `GET /tenants/{tenantId}/apps`
@@ -425,5 +425,5 @@ Cache-Control: no-cache
 ```
 RESPONSE:
 ```
-200 OK
+204 No Content
 ```
