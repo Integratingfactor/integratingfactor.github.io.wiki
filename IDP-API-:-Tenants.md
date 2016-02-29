@@ -301,7 +301,6 @@ RESPONSE:
 [
     {
         "client_id": "0a6f41c0-da71-4942-9de7-caadea5b5614",
-        "app_status": "activated",
         "app_type": "backend_app",
         "redirect_urls": [
             "http://localhost:8080"
@@ -315,7 +314,6 @@ RESPONSE:
     },
     {
         "client_id": "9bdb4345-cc71-4edf-9acb-68f75c17917c",
-        "app_status": "activated",
         "app_type": "endpoint_app",
         "redirect_urls": [
             "http://localhost:8080"
@@ -354,7 +352,6 @@ RESPONSE:
 ```
 {
     "client_id": "67eba65f-5f21-4c24-8652-635b7b9a876b",
-    "app_status": "inactive",
     "app_type": "backend_app",
     "redirect_urls": [
         "http://localhost:8080"
@@ -383,7 +380,6 @@ RESPONSE:
 ```
 {
     "client_id": "6299d8f7-6fe9-42ab-a988-ea3a9a2a56c9",
-    "app_status": "inactive",
     "app_type": "backend_app",
     "redirect_urls": [
         "http://localhost:8080"
@@ -428,7 +424,6 @@ RESPONSE:
 ```
 {
     "client_id": "9bdb4345-cc71-4edf-9acb-68f75c17917c",
-    "app_status": "activated",
     "app_type": "endpoint_app",
     "redirect_urls": [
         "xyz:wewe:sdsw"
@@ -440,20 +435,6 @@ RESPONSE:
     "app_name": "updated mobile app",
     "app_info": "an updated mobile app to access endpoint"
 }
-```
-#### `PUT /tenants/{tenantId}/apps/{clientId}/activate`
-activate an app registration for token grant, when tenant's app registration policy is not `ALLOW_ALL`  
-REQUEST:
-```
-PUT /api/v1/tenants/9443defe-de84-4346-8b6b-1256c7bea06a/apps/9bdb4345-cc71-4edf-9acb-68f75c17917c/activate HTTP/1.1
-Host: localhost:8080
-Authorization: Bearer 08772480-9efb-4f65-90b3-84aababc5570
-Content-Type: application/json
-Cache-Control: no-cache
-```
-RESPONSE:
-```
-200 OK
 ```
 #### `DELETE /tenants/{tenantId}/apps/{clientId}`
 remove an app registration from tenant  
