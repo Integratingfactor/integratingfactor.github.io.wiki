@@ -20,7 +20,7 @@ Cache-Control: no-cache
   "org_name" : "test org",
   "org_info" : "testing org registration",
   "org_quota" : {
-    "org_type" : "FREE",
+    "org_type" : "free",
     "max_endpoints" : 2,
     "max_backends" : 1,
     "max_services" : 0,
@@ -35,7 +35,7 @@ RESPONSE:
     "org_id": "7b24cf41-58e9-4f27-b08c-8162adff2e34",
     "org_name": "test org",
     "org_info": "testing org registration",
-    "org_type" : "FREE"
+    "org_type" : "free"
 }
 ```
 #### `GET /tenants/`
@@ -55,13 +55,13 @@ RESPONSE:
         "org_id": "7b24cf41-58e9-4f27-b08c-8162adff2e34",
         "org_name": "test org",
         "org_info": "testing org registration",
-        "org_type" : "FREE"
+        "org_type" : "free"
     },
     {
         "org_id": "51c53f48-fa9a-42bb-b57c-e1a96046c22c",
         "org_name": "test org",
         "org_info": "testing org registration"
-        "org_type" : "FREE"
+        "org_type" : "free"
     }
 ]
 ```
@@ -81,7 +81,7 @@ RESPONSE:
   "org_name" : "test org",
   "org_info" : "testing org registration",
   "org_quota" : {
-    "org_type" : "FREE",
+    "org_type" : "free",
     "max_endpoints" : 2,
     "max_backends" : 1,
     "max_services" : 0,
@@ -104,7 +104,7 @@ Cache-Control: no-cache
   "org_name" : "test org 2",
   "org_info" : "updating org registration",
   "org_quota" : {
-    "org_type" : "FREE",
+    "org_type" : "free",
     "max_endpoints" : 2,
     "max_backends" : 1,
     "max_services" : 0,
