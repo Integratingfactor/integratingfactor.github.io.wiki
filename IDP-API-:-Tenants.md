@@ -103,7 +103,7 @@ RESPONSE:
 }
 ```
 #### `PUT /tenants/{tenantId}`
-update specified tenant details  
+update specified tenant details (new roles get added, existing role gets updated)  
 REQUEST:
 ```
 PUT /api/v1/tenants/3407cce6-a82d-438f-9997-dc318bc95a25 HTTP/1.1
