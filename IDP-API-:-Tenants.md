@@ -19,6 +19,12 @@ Cache-Control: no-cache
 {
   "org_name" : "test org",
   "org_info" : "testing org registration",
+  "org_roles": [
+    {
+       "role_name": "LOANEE",
+       "role_description": "person giving out a loan"
+    }
+  ],
   "org_quota" : {
     "org_type" : "free",
     "max_endpoints" : 2,
@@ -87,7 +93,13 @@ RESPONSE:
     "max_services" : 0,
     "max_admins" : 2,
     "max_users" : 1000
-  }
+  },
+  "org_roles": [
+    {
+       "role_name": "LOANEE",
+       "role_description": "person giving out a loan"
+    }
+  ]
 }
 ```
 #### `PUT /tenants/{tenantId}`
@@ -103,6 +115,12 @@ Cache-Control: no-cache
 {
   "org_name" : "test org 2",
   "org_info" : "updating org registration",
+  "org_roles": [
+    {
+       "role_name": "LOANER",
+       "role_description": "person taking a loan"
+    }
+  ]
   "org_quota" : {
     "org_type" : "free",
     "max_endpoints" : 2,
