@@ -19,8 +19,6 @@ Cache-Control: no-cache
 {
   "org_name" : "test org",
   "org_info" : "testing org registration",
-  "org_app_policy" : "allow_all",
-  "org_user_policy" : "allow_all"
   "org_quota" : {
     "org_type" : "FREE",
     "max_endpoints" : 2,
@@ -82,8 +80,6 @@ RESPONSE:
 {
   "org_name" : "test org",
   "org_info" : "testing org registration",
-  "org_app_policy" : "allow_all",
-  "org_user_policy" : "allow_all",
   "org_quota" : {
     "org_type" : "FREE",
     "max_endpoints" : 2,
@@ -107,8 +103,6 @@ Cache-Control: no-cache
 {
   "org_name" : "test org 2",
   "org_info" : "updating org registration",
-  "org_app_policy" : "allow_all",
-  "org_user_policy" : "allow_all",
   "org_quota" : {
     "org_type" : "FREE",
     "max_endpoints" : 2,
