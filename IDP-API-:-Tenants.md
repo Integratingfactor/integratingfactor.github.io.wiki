@@ -1,6 +1,9 @@
 **API Title** : Tenant management APIs for IDP Service  
 **API Version**: `/api/v1/`  
-**RBAC Policy**: All API request must have an access token from a user account with role `USER` for tenant `devnet.integratingfactor.com` issued to client Id with scope `REGISTRAR`. Additionally, for any specific tenant operation, user account should also have role `ADMIN` for the specified tenant.
+**RBAC Policy**: Following access checks apply:
+* all API request must have an access token from a user account with role `USER` for tenant `devnet.integratingfactor.com`
+* for tenant creation and update API calls, access token should have been issued to client Id with scope `REGISTRAR`
+* for an existing tenant's user role management user should have role `ADMIN` for the tenant that is being managed
 
 ## Tenant Registration APIs
 #### `POST /tenants/`
@@ -18,6 +21,14 @@ Cache-Control: no-cache
   "org_info" : "testing org registration",
   "org_app_policy" : "allow_all",
   "org_user_policy" : "allow_all"
+  "org_quota" : {
+    "org_type" : "FREE",
+    "max_endpoints" : 2,
+    "max_backends" : 1,
+    "max_services" : 0,
+    "max_admins" : 2,
+    "max_users" : 1000
+  }
 }
 ```
 RESPONSE:
@@ -25,7 +36,8 @@ RESPONSE:
 {
     "org_id": "7b24cf41-58e9-4f27-b08c-8162adff2e34",
     "org_name": "test org",
-    "org_info": "testing org registration"
+    "org_info": "testing org registration",
+    "org_type" : "FREE"
 }
 ```
 #### `GET /tenants/`
@@ -44,12 +56,14 @@ RESPONSE:
     {
         "org_id": "7b24cf41-58e9-4f27-b08c-8162adff2e34",
         "org_name": "test org",
-        "org_info": "testing org registration"
+        "org_info": "testing org registration",
+        "org_type" : "FREE"
     },
     {
         "org_id": "51c53f48-fa9a-42bb-b57c-e1a96046c22c",
         "org_name": "test org",
         "org_info": "testing org registration"
+        "org_type" : "FREE"
     }
 ]
 ```
@@ -69,7 +83,15 @@ RESPONSE:
   "org_name" : "test org",
   "org_info" : "testing org registration",
   "org_app_policy" : "allow_all",
-  "org_user_policy" : "allow_all"
+  "org_user_policy" : "allow_all",
+  "org_quota" : {
+    "org_type" : "FREE",
+    "max_endpoints" : 2,
+    "max_backends" : 1,
+    "max_services" : 0,
+    "max_admins" : 2,
+    "max_users" : 1000
+  }
 }
 ```
 #### `PUT /tenants/{tenantId}`
@@ -86,7 +108,15 @@ Cache-Control: no-cache
   "org_name" : "test org 2",
   "org_info" : "updating org registration",
   "org_app_policy" : "allow_all",
-  "org_user_policy" : "allow_all"
+  "org_user_policy" : "allow_all",
+  "org_quota" : {
+    "org_type" : "FREE",
+    "max_endpoints" : 2,
+    "max_backends" : 1,
+    "max_services" : 0,
+    "max_admins" : 2,
+    "max_users" : 1000
+  }
 }
 ```
 RESPONSE:
