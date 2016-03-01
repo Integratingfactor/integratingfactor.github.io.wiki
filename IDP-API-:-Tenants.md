@@ -261,11 +261,11 @@ RESPONSE:
   }
 ]
 ```
-#### `DELETE /tenants/{tenantId}/approvals
+#### `PUT /tenants/{tenantId}/approvals/remove
 remove pending user approvals (this removes pending approval for specified roles in request, if there are other pending approvals with roles not listed in request, then they will not be removed)  
 REQUEST:
 ```
-DELETE /api/v1/tenants/85043c1b-f2a0-4a14-89f8-7b354a77723e/approvals?role=USER HTTP/1.1
+PUT /api/v1/tenants/85043c1b-f2a0-4a14-89f8-7b354a77723e/approvals/remove HTTP/1.1
 Host: localhost:8080
 Authorization: Bearer 2590ae72-6ebe-4f22-8ee5-e82ddbe24437
 Content-Type: application/json
