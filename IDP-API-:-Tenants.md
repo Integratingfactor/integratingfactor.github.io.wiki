@@ -6,8 +6,13 @@
 * for an existing tenant's user role management user should have role `ADMIN` for the tenant that is being managed
 
 ## Tenant Registration APIs
-#### `POST /tenants/`
-create a new tenant registration  
+#### `POST /tenants/` -- create a new tenant registration
+Bearer token should meet following requirements:
+* issued to a service app what is part of developer org
+* issued by a user that has 'ADMIN` role for the developer org
+```
+@IdpRbacPolicy(orgs = { "devnet-alpha.integratingfactor.com", "devnet.integratingfactor.com" }, roles = "ADMIN", scopes = "registrar")
+```
 REQUEST:
 ```
 POST /api/v1/tenants HTTP/1.1
@@ -17,6 +22,7 @@ Content-Type: application/json
 Cache-Control: no-cache
 
 {
+  "account_id": "119edc86-3d49-4436-80bc-0200065007f0",
   "org_name" : "test org",
   "org_info" : "testing org registration",
   "org_roles": [
@@ -44,8 +50,13 @@ RESPONSE:
     "org_type" : "free"
 }
 ```
-#### `GET /tenants/`
-get all tenants that user can administer  
+#### `GET /tenants/` -- get all tenants that user can administer  
+Bearer token should meet following requirements:
+* issued to an app what is part of developer org (e.g., [iF Studio Endpoint UI](https://integratingfactor.github.io))
+* issued to a user that has registered as a developer
+```
+@IdpRbacPolicy(orgs = { "devnet-alpha.integratingfactor.com", "devnet.integratingfactor.com" }, roles = "USER")
+```
 REQUEST:
 ```
 GET /api/v1/tenants HTTP/1.1
