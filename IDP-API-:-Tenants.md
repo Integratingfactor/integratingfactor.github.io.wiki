@@ -10,6 +10,7 @@
 Bearer token should meet following requirements:
 * issued to a service app what is part of developer org
 * issued by a user that has 'ADMIN` role for the developer org
+* basically this means that new tenant can only be created via iF Studio, which uses resource owner password grant for appropriate access token to meet this RBAC requrement
 ```
 @IdpRbacPolicy(orgs = { "devnet-alpha.integratingfactor.com", "devnet.integratingfactor.com" }, roles = "ADMIN", scopes = "registrar")
 ```
@@ -52,7 +53,7 @@ RESPONSE:
 ```
 #### `GET /tenants/` -- get all tenants that user can administer  
 Bearer token should meet following requirements:
-* issued to an app what is part of developer org (e.g., [iF Studio Endpoint UI](https://integratingfactor.github.io))
+* issued to an app what is part of developer org (e.g., [iF Studio Endpoint UI](https://integratingfactor.github.io)), or a service app for premium projects
 * issued to a user that has registered as a developer
 ```
 @IdpRbacPolicy(orgs = { "devnet-alpha.integratingfactor.com", "devnet.integratingfactor.com" }, roles = "USER")
@@ -82,8 +83,14 @@ RESPONSE:
     }
 ]
 ```
-#### `GET /tenants/{tenantId}`
-get specified tenant details  
+#### `GET /tenants/{tenantId}` -- get specified tenant details
+Bearer token should meet following requirements:
+* issued to an app what is part of developer org (e.g., [iF Studio Endpoint UI](https://integratingfactor.github.io)), or a service app for premium projects
+* issued to a user that has registered as a developer
+```
+@IdpRbacPolicy(orgs = { "devnet-alpha.integratingfactor.com", "devnet.integratingfactor.com" }, roles = "USER")
+```
+
 REQUEST:
 ```
 GET /api/v1/tenants/3407cce6-a82d-438f-9997-dc318bc95a25 HTTP/1.1
@@ -113,8 +120,14 @@ RESPONSE:
   ]
 }
 ```
-#### `PUT /tenants/{tenantId}`
-update specified tenant details (new roles get added, existing role gets updated)  
+#### `PUT /tenants/{tenantId}` -- update specified tenant details (new roles get added, existing role gets updated)
+Bearer token should meet following requirements:
+* issued to a service app what is part of developer org
+* issued by a user that has 'ADMIN` role for the developer org
+* basically this means that new tenant can only be created via iF Studio, which uses resource owner password grant for appropriate access token to meet this RBAC requrement
+```
+@IdpRbacPolicy(orgs = { "devnet-alpha.integratingfactor.com", "devnet.integratingfactor.com" }, roles = "ADMIN", scopes = "registrar")
+```
 REQUEST:
 ```
 PUT /api/v1/tenants/3407cce6-a82d-438f-9997-dc318bc95a25 HTTP/1.1
